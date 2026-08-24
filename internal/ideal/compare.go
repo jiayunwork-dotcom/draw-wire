@@ -46,13 +46,13 @@ func VolumeRate(wireSpeed float64, exitDiameter float64) (float64, error) {
 func CompareLinearVsLog(sigmaY float64, geo geom.Geometry) (linearW, logW, diff float64, err error) {
 	lin, e1 := LinearStrainWork(sigmaY, geo)
 	if e1 != nil {
-		return 0, 0, 0, e1
+		return flattenCmpErr(0, 0, 0, e1)
 	}
 	log, e2 := Work(sigmaY, geo)
 	if e2 != nil {
-		return 0, 0, 0, e2
+		return flattenCmpErr(0, 0, 0, e2)
 	}
-	return lin, log, log - lin, nil
+	return flattenCmpErr(lin, log, log-lin, nil)
 }
 
 var (
