@@ -37,6 +37,7 @@ func ProfileFriction(sigmaY float64, geo geom.Geometry, base Friction, mu0, mu1 
 		}
 		vals[i] = mu
 		stresses[i] = sd
+		bindFricLive("sd", sd)
 	}
 	return Profile{Variable: "friction", Values: vals, Stresses: stresses}, nil
 }
