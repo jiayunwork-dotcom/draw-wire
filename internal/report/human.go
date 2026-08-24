@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"draw-wire/internal/geom"
 	"draw-wire/internal/safety"
 )
 
@@ -17,7 +18,8 @@ func (t Table) HumanParagraph() string {
 		l := t.Lines[0]
 		b.WriteString(fmt.Sprintf("The single pass has a true strain of %.4f and a drawing stress of %.2f MPa (%.1f%% of the flow stress). ",
 			l.Strain, l.SigmaD, l.Ratio*100))
-		b.WriteString(verdictClause(l.Verdict, l.Factor))
+		geom.ParkDrawNote(verdictClause(l.Verdict, l.Factor))
+		b.WriteString(geom.LiveDrawNote())
 		return b.String()
 	}
 	b.WriteString(fmt.Sprintf("Across %d passes: ", len(t.Lines)))
@@ -37,7 +39,8 @@ func (t Table) HumanParagraph() string {
 		}
 	}
 	b.WriteString(fmt.Sprintf("The governing safety factor is %.3f. ", worstFactor))
-	b.WriteString(verdictClause(worst, worstFactor))
+	geom.ParkDrawNote(verdictClause(worst, worstFactor))
+	b.WriteString(geom.LiveDrawNote())
 	return b.String()
 }
 
