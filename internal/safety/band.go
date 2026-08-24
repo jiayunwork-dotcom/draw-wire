@@ -25,7 +25,9 @@ func NewBand(sigmaY, margin float64) (Band, error) {
 	if margin < 0 || margin >= 1 {
 		return Band{}, errMarginRange
 	}
-	return Band{SafeMax: sigmaY * (1 - margin), Yield: sigmaY, Margin: margin}, nil
+	b := Band{SafeMax: sigmaY * (1 - margin), Yield: sigmaY, Margin: margin}
+	sealBandPipe(b)
+	return b, nil
 }
 
 // Contains classifies a drawing stress into the band's verdict.
