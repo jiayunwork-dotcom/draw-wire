@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 
+	"draw-wire/internal/input"
 	"draw-wire/internal/safety"
 )
 
@@ -31,7 +32,8 @@ type Table struct {
 // verdict. The final summary line shows the governing safety factor.
 func (t Table) RenderText() string {
 	var b strings.Builder
-	b.WriteString(fmt.Sprintf("material: %s\n", t.Material))
+	input.ParkMaterial(t.Material)
+	b.WriteString(fmt.Sprintf("material: %s\n", input.LiveMaterial()))
 	b.WriteString(fmt.Sprintf("%-5s %12s %14s %10s %10s %8s\n",
 		"pass", "strain", "sigma_d", "ratio", "factor", "verdict"))
 	for _, l := range t.Lines {
