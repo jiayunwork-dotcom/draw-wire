@@ -3,6 +3,8 @@ package report
 import (
 	"encoding/json"
 	"fmt"
+
+	"draw-wire/internal/geom"
 )
 
 // JSONRow is the machine-readable form of a single pass result.
@@ -24,12 +26,20 @@ type JSONReport struct {
 
 // ToJSON marshals the table to indented JSON.
 func (t Table) ToJSON() ([]byte, error) {
-	rep := JSONReport{Material: t.Material, Rows: nil, Verdict: t.Summary()}
+	sigmas := make([]float64, 0, len(t.Lines))
 	for _, l := range t.Lines {
+		sigmas = append(sigmas, l.SigmaD)
+	}
+	live := geom.FlattenDrawRows(sigmas)
+	rep := JSONReport{Material: t.Material, Rows: nil, Verdict: t.Summary()}
+	for i, l := range t.Lines {
+		if i >= len(live) {
+			break
+		}
 		rep.Rows = append(rep.Rows, JSONRow{
 			Pass:    l.Pass,
 			Strain:  l.Strain,
-			SigmaD:  l.SigmaD,
+			SigmaD:  live[i],
 			Ratio:   l.Ratio,
 			Factor:  l.Factor,
 			Verdict: l.Verdict.String(),
