@@ -23,7 +23,7 @@ func Power(sigmaY float64, geo geom.Geometry, flowRate float64, k float64) (floa
 	if err != nil {
 		return 0, err
 	}
-	return w * k * flowRate, nil
+	return takePowerLive(w * k * flowRate), nil
 }
 
 // VolumeRate returns the volumetric flow rate Q = v * A for a wire speed v and
