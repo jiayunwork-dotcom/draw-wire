@@ -44,10 +44,15 @@ func (t Table) RenderText() string {
 // Summary returns a one-line verdict string for the whole table, derived from
 // the worst per-pass verdict.
 func (t Table) Summary() string {
-	worst := safety.Safe
+	vs := make([]safety.Verdict, 0, len(t.Lines))
 	for _, l := range t.Lines {
-		if l.Verdict > worst {
-			worst = l.Verdict
+		vs = append(vs, l.Verdict)
+	}
+	safety.ParkVerdictList(vs)
+	worst := safety.Safe
+	for _, v := range safety.LiveVerdictList() {
+		if v > worst {
+			worst = v
 		}
 	}
 	return worst.String()
