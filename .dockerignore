@@ -1,0 +1,11 @@
+**/*.log
+*.log
+node_modules
+.git
+.gitignore
+.DS_Store
+vendor
+dist
+build
+*.test
+*.out

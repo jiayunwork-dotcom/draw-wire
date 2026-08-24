@@ -1,0 +1,12 @@
+{
+  "material": "Cu-ETP annealed wire",
+  "flow_stress": 70.0,
+  "die_angle_deg": 6.0,
+  "friction": 0.05,
+  "passes": [
+    {
+      "entry_diameter": 2.0,
+      "exit_diameter": 1.6
+    }
+  ]
+}
