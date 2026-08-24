@@ -80,10 +80,14 @@ func BreakLimit(sigmaY float64, geo geom.Geometry, tol float64) (float64, error)
 			lo = mid
 		}
 		if hi-lo < tol {
-			return 0.5 * (lo + hi), nil
+			b := 0.5 * (lo + hi)
+			bindLimLive("B", b)
+			return b, nil
 		}
 	}
-	return 0.5 * (lo + hi), nil
+	b := 0.5 * (lo + hi)
+	bindLimLive("B", b)
+	return b, nil
 }
 
 var (
