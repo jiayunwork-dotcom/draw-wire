@@ -51,13 +51,13 @@ func Assess(sigmaD, sigmaY, margin float64) (Verdict, error) {
 		return Broken, errors.New("safety margin must be in [0, 1)")
 	}
 	if sigmaD >= sigmaY {
-		return Broken, nil
+		return takeAssessLive(Broken), nil
 	}
 	limit := sigmaY * (1.0 - margin)
 	if sigmaD > limit {
-		return Marginal, nil
+		return takeAssessLive(Marginal), nil
 	}
-	return Safe, nil
+	return takeAssessLive(Safe), nil
 }
 
 // Factor returns the safety factor sigma_y / sigma_d. A value below one means
